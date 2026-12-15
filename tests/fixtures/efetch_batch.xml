@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">40000001</PMID>
+    <Article PubModel="Print-Electronic">
+      <Journal><JournalIssue><PubDate><Year>2026</Year><Month>Dec</Month></PubDate></JournalIssue>
+        <Title>The Plant cell</Title><ISOAbbreviation>Plant Cell</ISOAbbreviation></Journal>
+      <ArticleTitle>A single-cell atlas of <i>Arabidopsis thaliana</i> root: WOX5 controls quiescent center identity</ArticleTitle>
+      <Abstract>
+        <AbstractText Label="BACKGROUND">Root development in Arabidopsis depends on the quiescent center.</AbstractText>
+        <AbstractText Label="RESULTS">Using single-cell RNA-seq of 50,000 root cells we show that <i>wox5</i> mutant roots lose columella stem cells, and WOX5 directly binds the CDF4 promoter. Overexpression of WOX5 expanded the stem cell niche in the root meristem of seedlings.</AbstractText>
+      </Abstract>
+      <AuthorList><Author><LastName>Zhang</LastName><ForeName>Wei</ForeName></Author><Author><LastName>Li</LastName><ForeName>Na</ForeName></Author></AuthorList>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+    <MeshHeadingList><MeshHeading><DescriptorName>Arabidopsis</DescriptorName></MeshHeading></MeshHeadingList>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList>
+    <ArticleId IdType="pubmed">40000001</ArticleId>
+    <ArticleId IdType="doi">10.1093/PLCELL/KOAE001</ArticleId>
+    <ArticleId IdType="pmc">PMC9990001</ArticleId>
+  </ArticleIdList>
+  <ReferenceList><Reference><ArticleIdList><ArticleId IdType="doi">10.9999/reference.should.not.win</ArticleId></ArticleIdList></Reference></ReferenceList>
+  </PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">40000002</PMID>
+    <Article PubModel="Print-Electronic">
+      <Journal><JournalIssue><PubDate><MedlineDate>2026 Nov-Dec</MedlineDate></PubDate></JournalIssue>
+        <Title>Journal of hepatology</Title></Journal>
+      <ArticleTitle>Ginseng extract alleviates colitis in mice via gut microbiota</ArticleTitle>
+      <Abstract><AbstractText>Mice with DSS-induced colitis were treated with ginseng extract. Patients and mouse models showed reduced inflammation in the colon and serum cytokines.</AbstractText></Abstract>
+      <AuthorList><Author><LastName>Wang</LastName><ForeName>Lei</ForeName></Author></AuthorList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1016/j.jhep.2026.01.001</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">40000003</PMID>
+    <Article PubModel="Print-Electronic">
+      <Journal><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue>
+        <Title>Plant physiology</Title></Journal>
+      <ArticleTitle>Salt stress tolerance in rice: OsHKT1;5 mediates sodium exclusion: a mechanistic study</ArticleTitle>
+      <Abstract><AbstractText>Salt stress limits rice yield. CRISPR knockout of OsHKT1;5 in Oryza sativa increased shoot sodium and reduced salt tolerance of seedlings, while overexpression lines showed enhanced tolerance and higher abscisic acid signaling in roots.</AbstractText></Abstract>
+      <AuthorList><Author><LastName>Chen</LastName><ForeName>Hui</ForeName></Author></AuthorList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1093/plphys/kiae123</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">40000004</PMID>
+    <Article PubModel="Print-Electronic">
+      <Journal><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue>
+        <Title>New phytologist</Title></Journal>
+      <ArticleTitle>Already imported paper with different DOI case</ArticleTitle>
+      <Abstract><AbstractText>Arabidopsis plants were grown under drought stress and auxin signaling in roots was examined.</AbstractText></Abstract>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1111/NPH.19000</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>

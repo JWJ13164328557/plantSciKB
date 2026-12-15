@@ -1,0 +1,5 @@
+# PlantSciKB 每日流水线 Python 依赖（Python ≥ 3.8）
+requests>=2.28      # pubmed_client（NCBI E-utilities）
+PyYAML>=6.0         # config/search.yaml 与 frontmatter 校验
+PyMuPDF>=1.23       # 深度提炼读取 PDF 全文（import fitz）
+anthropic>=2.20     # 可选：LLM 结构化抽取与知识综述（llm_extract / knowledge_synthesis）；未安装或无凭据时自动退回正则

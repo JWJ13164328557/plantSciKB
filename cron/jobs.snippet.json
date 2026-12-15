@@ -1,0 +1,11 @@
+{
+  "_comment": "PlantSciKB 每日流水线调度样例（Hermes cron）。把两个路径改成你的代码目录与知识库根。",
+  "name": "Daily Literature Pipeline (PlantSciKB)",
+  "kind": "cron",
+  "schedule": "0 8 * * *",
+  "timezone": "Asia/Shanghai",
+  "no_agent": true,
+  "workdir": "/path/to/plantSCI",
+  "env": { "KB_BASE": "/path/to/your/kb", "KB_CONTACT_EMAIL": "you@example.org" },
+  "script": "scripts/daily_pipeline.sh"
+}

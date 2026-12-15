@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.log
+.obsidian/
+raw/
+*.pdf
+.trash/
+*.ids
+.phase4_*.txt
+.temp_*.txt
+daily_report.md
+.local_notes/
+*.bak*
+.venv/
+venv/

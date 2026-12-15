@@ -1,0 +1,25 @@
+title,abstract,journal,label,note
+Single-cell RNA-seq atlas of Arabidopsis root reveals WOX5-dependent quiescent center identity,"We profiled 40,000 Arabidopsis thaliana root cells by single-cell RNA sequencing and identified quiescent center cells expressing WOX5. Loss of WOX5 altered columella stem cell differentiation.",Plant Cell,accept,核心：单细胞+根发育
+Spatial transcriptomics of maize leaf development,Using spatially resolved transcriptomics we mapped gene expression across developing Zea mays leaves and identified bundle sheath-specific programs.,Nature Plants,accept,
+Phytochrome B regulates thermomorphogenesis via PIF4 in Arabidopsis,Arabidopsis phyB mutants show elongated hypocotyls at warm temperature; PIF4 protein accumulates and activates auxin biosynthesis genes.,Plant Cell,accept,
+A rice NLR pair confers broad-spectrum resistance to blast,We cloned a pair of nucleotide-binding leucine-rich repeat genes from Oryza sativa that confer resistance to Magnaporthe oryzae.,Nature,accept,植物免疫
+Histone H3K27me3 dynamics during tomato fruit ripening,ChIP-seq of Solanum lycopersicum fruit shows loss of H3K27me3 at ripening genes; DNA methylation changes were also profiled.,Plant Physiology,accept,
+Callus formation requires LBD transcription factors in Arabidopsis regeneration,Auxin-induced callus formation from Arabidopsis explants depends on LBD16 and LBD29; wound signaling promotes shoot regeneration.,Development,accept,再生
+Flavonoid biosynthesis in tea plant leaves under light stress,Camellia sinensis leaves exposed to high light accumulated catechins; MYB transcription factors regulate flavonoid pathway genes.,Horticulture Research,accept,代谢
+Brassinosteroid signaling coordinates stomatal development in Arabidopsis,BIN2 phosphorylates SPEECHLESS to restrict stomatal lineage divisions in Arabidopsis leaves.,Developmental Cell,accept,激素+发育
+Drought-responsive ABA signaling in wheat roots,Triticum aestivum roots under drought stress induce ABA biosynthesis genes; overexpression of TaNCED improved drought tolerance.,Plant Biotechnology Journal,accept,
+Chromatin accessibility landscape of soybean nodules,ATAC-seq of Glycine max nodules identified accessible chromatin regions bound by NIN during symbiosis.,Plant Cell,accept,
+Photosynthetic acclimation in Chlamydomonas under fluctuating light,Chlamydomonas reinhardtii cells grown under fluctuating light upregulated LHCSR3 and nonphotochemical quenching.,Plant Cell,accept,藻类，按库口径收
+Genome-wide association study of grain size in rice,"GWAS of 1,500 Oryza sativa accessions identified a QTL for grain width; the causal gene encodes a ubiquitin ligase.",Nature Genetics,accept,遗传育种
+Single-cell transcriptomics of mouse intestinal stem cells,We profiled Lgr5+ intestinal stem cells in Mus musculus and identified Wnt-responsive states.,Cell Stem Cell,reject,动物
+Tumor microenvironment heterogeneity revealed by spatial transcriptomics in breast cancer,Spatial transcriptomics of human breast cancer biopsies revealed immune niches associated with patient survival.,Nature Genetics,reject,人类肿瘤
+Plant-based diet and cardiovascular risk in adults,"A cohort of 50,000 adults showed that a plant-based diet reduced cardiovascular disease risk.",BMJ,reject,'plant' 但非植物研究
+Wastewater treatment plant microbiome dynamics,Metagenomic sequencing of activated sludge from a municipal treatment plant revealed nitrifying bacteria shifts.,Water Research,reject,plant=工厂
+Herbal extract of Ginkgo biloba improves cognition in elderly patients,A randomized clinical trial in 200 patients tested Ginkgo biloba extract on memory scores.,Phytomedicine,reject,临床试验，物种词但研究对象为人
+Arabidopsis-inspired soft robot gripper design,We designed a soft robotic actuator inspired by plant tendrils and tested its grasping performance.,Soft Robotics,reject,仿生工程
+Zebrafish fin regeneration requires Hippo signaling,Zebrafish caudal fin regeneration depends on Yap1; blastema formation was impaired in mutants.,Development,reject,动物再生
+Drosophila circadian clock neurons and light entrainment,Cryptochrome in Drosophila clock neurons mediates light entrainment of locomotor rhythms.,Current Biology,reject,
+Deep learning for protein structure prediction benchmarks,We benchmark protein structure prediction methods on CASP targets.,Bioinformatics,reject,无植物
+Power plant emissions and air quality in urban China,Coal power plant emissions contributed to PM2.5 concentrations in 30 cities.,Environmental Science & Technology,reject,
+Fungal effector suppresses host immunity in Arabidopsis,The Botrytis cinerea effector targets Arabidopsis MAPK signaling to suppress immunity.,Plant Cell,accept,病原-植物互作
+Yeast chromatin remodeling by SWI/SNF,Saccharomyces cerevisiae SWI/SNF remodels nucleosomes at stress-induced promoters.,Molecular Cell,reject,酵母

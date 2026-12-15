@@ -1,0 +1,754 @@
+# ============================================================
+# PlantSciKB 检索配置（领域 / 期刊 / 检索参数 的唯一来源）
+# ------------------------------------------------------------
+# 改这里即可调整"检索哪些领域、关注哪些期刊"，无需改代码。
+# 被 daily_update.py / multi_source_search.py / journal_focus_search.py
+# 以及 paper_intake.py（入库期刊过滤）共同读取，见 scripts/lit_config.py。
+# 可用环境变量 KB_SEARCH_CONFIG 指向另一份配置。
+# ============================================================
+
+# 联系邮箱：NCBI / Crossref / Unpaywall 礼貌访问要求带邮箱（Unpaywall 必填）。
+# 环境变量 KB_CONTACT_EMAIL 优先；留空则不带 mailto。
+contact_email: ""
+
+# NCBI API key（可选）：有 key 时限速 10 次/秒，否则 3 次/秒。
+# 环境变量 NCBI_API_KEY 优先。申请：https://www.ncbi.nlm.nih.gov/account/
+ncbi_api_key: ""
+
+retrieval:
+  # PubMed 日期口径：
+  #   edat = 进入 PubMed 的日期（推荐，"每日新增"不会漏掉提前在线/延后出版的文章）
+  #   pdat = 出版日期（旧行为；只有"年-月"的出版日期会被当作当月 1 日，每日检索容易漏）
+  date_field: edat
+  # 每个主题检索式在 PubMed 返回的最大条数
+  max_per_query: 50
+  # PubMed efetch 每批拉取的 PMID 数（NCBI 上限 200 左右）
+  efetch_batch: 100
+  # 多源通道（Crossref / OpenAlex / Semantic Scholar）回溯天数
+  multisource_lookback_days: 30
+  multisource_max_per_query: 20
+  # 期刊定向通道每组期刊数（PubMed [Journal] OR 子句，组太大容易超长）
+  journal_group_size: 20
+  journal_max_per_query: 20
+
+# ------------------------------------------------------------
+# 研究领域（主题检索式）
+#   terms: 在 PubMed 的 [Title/Abstract] 字段做短语检索，末尾 * 表示截词
+#   channels: 用于哪些检索通道（pubmed = 每日主检索，与物种限定 AND；
+#             multisource = Crossref/OpenAlex；journal = 期刊定向通道）
+#   theme: 对应知识库八大主题 ID（themes.py），仅用于统计展示
+#   journal_only_terms: 只在期刊定向通道使用的宽泛词（期刊范围已限定，不会泛滥）
+# ------------------------------------------------------------
+topics:
+  - id: single-cell
+    name: 单细胞组学
+    theme: single-cell-spatial-omics
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "single-cell"
+      - "scRNA-seq"
+      - "single nucleus"
+      - "snRNA-seq"
+      - "scATAC-seq"
+      - "single cell atlas"
+      - "cell atlas"
+  - id: spatial
+    name: 空间转录组
+    theme: single-cell-spatial-omics
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "spatial transcriptom*"
+      - "Stereo-seq"
+      - "Visium"
+      - "Xenium"
+      - "MERFISH"
+      - "spatial multi-omics"
+      - "spatially resolved"
+      - "spatial gene expression"
+  - id: light-photosynthesis
+    name: 光信号与光合
+    theme: developmental-biology
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "light signaling"
+      - "photomorphogenesis"
+      - "phytochrome"
+      - "photoreceptor"
+      - "blue light"
+      - "red light"
+      - "far-red"
+      - "shade avoidance"
+      - "photosynthesis"
+      - "chloroplast"
+      - "stomatal"
+      - "guard cell"
+      - "circadian"
+      - "photoperiod"
+      - "light quality"
+  - id: development
+    name: 植物发育
+    theme: developmental-biology
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "plant development"
+      - "root development"
+      - "shoot apical"
+      - "flower development"
+      - "seed development"
+      - "vascular development"
+      - "wood formation"
+      - "secondary growth"
+      - "xylem"
+      - "phloem"
+      - "meristem"
+      - "organogenesis"
+      - "embryogenesis"
+      - "cell differentiation"
+      - "cambium"
+  - id: chromatin-multiomics
+    name: ATAC/多组学
+    theme: epigenetics-gene-regulation
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "ATAC-seq"
+      - "multi-omics"
+      - "snATAC"
+      - "CUT&Tag"
+  - id: regeneration
+    name: 愈伤与再生
+    theme: developmental-biology
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "callus"
+      - "regeneration"
+      - "somatic embryo"
+      - "de novo organogenesis"
+      - "reprogramming"
+  - id: stress-immunity
+    name: 胁迫与免疫
+    theme: stress-immunity
+    channels: [pubmed, multisource, journal]
+    journal_only_terms: ["stress"]
+    terms:
+      - "salt stress"
+      - "drought stress"
+      - "cold stress"
+      - "heat stress"
+      - "heavy metal"
+      - "pathogen"
+      - "immunity"
+      - "defense"
+      - "herbivory"
+      - "water stress"
+      - "osmotic stress"
+      - "stress tolerance"
+      - "disease resistance"
+  - id: metabolism
+    name: 代谢与天然产物
+    theme: metabolism-natural-products
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "flavonoid"
+      - "anthocyanin"
+      - "terpenoid"
+      - "alkaloid"
+      - "tanshinone"
+      - "artemisinin"
+      - "metabolic engineering"
+      - "biosynthesis"
+      - "secondary metabolism"
+      - "specialized metabolite"
+  - id: epigenetics
+    name: 表观遗传
+    theme: epigenetics-gene-regulation
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "histone"
+      - "chromatin"
+      - "DNA methylation"
+      - "H3K27"
+      - "epigenetic"
+      - "non-coding RNA"
+      - "small RNA"
+  - id: hormone
+    name: 激素信号
+    theme: hormone-signaling
+    channels: [pubmed, multisource, journal]
+    terms:
+      - "auxin"
+      - "gibberellin"
+      - "abscisic acid"
+      - "jasmonic acid"
+      - "salicylic acid"
+      - "ethylene"
+      - "brassinosteroid"
+      - "strigolactone"
+      - "cytokinin"
+  - id: molecular-mechanism
+    name: 分子机理
+    theme: epigenetics-gene-regulation
+    channels: [journal]
+    terms:
+      - "gene regulation"
+      - "transcription factor"
+      - "regulatory network"
+      - "signaling pathway"
+      - "molecular mechanism"
+      - "protein-protein interaction"
+      - "post-translational modification"
+      - "kinase"
+      - "receptor"
+  - id: genetics-breeding
+    name: 遗传育种
+    theme: genomics-evolution
+    channels: [journal]
+    terms:
+      - "genome-wide association"
+      - "quantitative trait locus"
+      - "GWAS"
+      - "marker-assisted selection"
+      - "genome editing"
+      - "CRISPR"
+      - "breeding"
+      - "genetic diversity"
+      - "QTL mapping"
+      - "molecular marker"
+      - "genomic selection"
+  - id: genomics
+    name: 基因组
+    theme: genomics-evolution
+    channels: [journal]
+    terms:
+      - "genome assembly"
+      - "pan-genome"
+      - "pangenome"
+      - "comparative genomics"
+      - "genomic variation"
+      - "structural variant"
+      - "gene family"
+      - "homeolog"
+      - "whole genome"
+  - id: bioinformatics
+    name: 生物信息学
+    theme: methods-tools
+    channels: [journal]
+    terms:
+      - "plant bioinformatics"
+      - "bioinformatics pipeline"
+      - "computational tool"
+      - "sequence analysis"
+      - "transcriptome assembly"
+      - "gene expression analysis"
+      - "machine learning"
+      - "deep learning"
+      - "network analysis"
+      - "pathway analysis"
+      - "ortholog"
+      - "phylogenetic analysis"
+      - "functional annotation"
+      - "genomic database"
+      - "single-cell bioinformatics"
+      - "spatial analysis tool"
+      - "de novo assembly"
+      - "variant calling"
+      - "gene ontology"
+      - "database resource"
+
+# ------------------------------------------------------------
+# 期刊
+#   core: 期刊定向通道的检索范围（PubMed [Journal] 限定），也是统计报表里"核心刊"标记
+#   allow: 入库放行的期刊全名（不区分大小写）；JCR 植物/农学名单（jcr_whitelist.py）自动并入
+#   filter_mode:
+#     lenient = JCR + allow + keywords 任一命中即放行（旧行为，keywords 很宽，主要靠内容闸门把关）
+#     strict  = 只认 JCR + allow + core（更"相关期刊"，召回更低）
+# ------------------------------------------------------------
+journals:
+  filter_mode: lenient
+  core:
+    - "Molecular Plant"
+    - "Nature Plants"
+    - "Plant Communications"
+    - "The Plant Cell"
+    - "Plant Biotechnology Journal"
+    - "Journal of Integrative Plant Biology"
+    - "New Phytologist"
+    - "Plant Physiology"
+    - "Trends in Plant Science"
+    - "Annual Review of Plant Biology"
+    - "Horticulture Research"
+    - "The Plant Journal"
+    - "Plant, Cell & Environment"
+    - "Journal of Experimental Botany"
+    - "Genome Biology"
+    - "Plant Methods"
+    - "Plant Phenomics"
+    - "Plant Science"
+    - "Frontiers in Plant Science"
+    - "BMC Plant Biology"
+    - "Molecular Plant Pathology"
+    - "Theoretical and Applied Genetics"
+    - "Plant Cell Reports"
+    - "Plant Cell and Environment"
+    - "Plant Physiology and Biochemistry"
+    - "Journal of Advanced Research"
+    - "Stress Biology"
+    - "BMC Genomics"
+    - "Plant Biotechnology"
+    - "Plant Molecular Biology"
+    - "Critical Reviews in Plant Sciences"
+    - "Environmental and Experimental Botany"
+    - "Tree Physiology"
+    - "Journal of Plant Physiology"
+    - "Functional Plant Biology"
+    - "Plant Cell, Tissue and Organ Culture"
+    - "Plant Biology"
+    - "Plant and Soil"
+    - "AoB Plants"
+    - "Plant Reproduction"
+    - "Physiologia Plantarum"
+    - "Plant Diversity"
+    - "Plant Signaling & Behavior"
+    - "Plant Direct"
+    - "Molecular Plant-Microbe Interactions"
+    - "Plant Pathology"
+    - "Phytopathology"
+    - "Frontiers in Microbiology"
+    - "Annals of Botany"
+    - "Planta"
+    - "New Forests"
+    - "Industrial Crops and Products"
+    - "Crop Science"
+    - "Field Crops Research"
+    - "European Journal of Agronomy"
+    - "Agronomy"
+    - "Journal of Agronomy and Crop Science"
+    - "Journal of Cereal Science"
+    - "Rice"
+    - "Rice Science"
+    - "Journal of Plant Growth Regulation"
+    - "Plant Growth Regulation"
+    - "Plant Genetic Resources"
+    - "Genetic Resources and Crop Evolution"
+    - "Euphytica"
+    - "Breeding Science"
+    - "Molecular Breeding"
+    - "Plant Breeding"
+    - "Journal of Cotton Research"
+    - "The Crop Journal"
+    - "Cereal Research Communications"
+    - "Scientia Horticulturae"
+    - "Horticulturae"
+    - "Fruit Research"
+    - "Vegetable Research"
+    - "Annual Review of Phytopathology"
+    - "Current Opinion in Plant Biology"
+    - "Plant Stress"
+    - "GM Crops & Food"
+    - "Current Plant Biology"
+    - "Plant Disease"
+    - "Plants-Basel"
+    - "Plant And Cell Physiology"
+    - "Plant Genome"
+    - "Plant Foods for Human Nutrition"
+    - "Phytopathology Research"
+    - "Physiological and Molecular Plant Pathology"
+    - "Physiology and Molecular Biology of Plants"
+    - "Journal of Plant Interactions"
+    - "Botanical Studies"
+    - "Journal of Soil Science and Plant Nutrition"
+    - "Botanical Review"
+    - "South African Journal of Botany"
+    - "American Journal of Botany"
+    - "Plant Nano Biology"
+    - "Plant Signaling and Behavior"
+    - "Journal of Applied Genetics"
+    - "Plant Reproduction Biology"
+    - "Crop Design"
+    - "Plant Phenomics Research"
+    - "Bioinformatics"
+    - "Nucleic Acids Research"
+    - "Briefings in Bioinformatics"
+    - "Genome Research"
+    - "BMC Bioinformatics"
+    - "PLOS Computational Biology"
+    - "Database"
+    - "GigaScience"
+    - "Nature Methods"
+    - "Nature Biotechnology"
+    - "Frontiers in Genetics"
+    - "Journal of Molecular Biology"
+    - "BioData Mining"
+    - "PeerJ"
+  allow:
+    - "ACS Omega"
+    - "ACS Synthetic Biology"
+    - "AMB Express"
+    - "Advanced Science"
+    - "Agronomy"
+    - "Analytical Chemistry"
+    - "Annals of Botany"
+    - "Annual Review of Plant Biology"
+    - "AoB Plants"
+    - "Applied and Environmental Microbiology"
+    - "BMC Biology"
+    - "BMC Genomics"
+    - "BMC Microbiology"
+    - "BMC Plant Biology"
+    - "BMC Research Notes"
+    - "Bio-protocol"
+    - "Bioinformatics"
+    - "Biology"
+    - "Biotechnology Advances"
+    - "Biotechnology for Biofuels"
+    - "Brazilian Journal of Biology"
+    - "Briefings in Bioinformatics"
+    - "Cell"
+    - "Cell Host & Microbe"
+    - "Cell Reports"
+    - "Cell Reports Methods"
+    - "Cell Research"
+    - "Cell Systems"
+    - "Cold Spring Harbor Protocols"
+    - "Communications Biology"
+    - "Computational and Structural Biotechnology Journal"
+    - "Crop Science"
+    - "Current Biology"
+    - "Current Opinion in Biotechnology"
+    - "Current Opinion in Plant Biology"
+    - "Current Protocols"
+    - "Data in Brief"
+    - "Development"
+    - "Developmental Biology"
+    - "Developmental Cell"
+    - "EMBO Journal"
+    - "EMBO Reports"
+    - "Ecology Letters"
+    - "Environmental Microbiology"
+    - "Environmental and Experimental Botany"
+    - "European Journal of Agronomy"
+    - "F1000Research"
+    - "Field Crops Research"
+    - "Food Chemistry"
+    - "Forests"
+    - "Frontiers in Genetics"
+    - "Frontiers in Microbiology"
+    - "Frontiers in Plant Science"
+    - "Functional Plant Biology"
+    - "GM Crops & Food"
+    - "Genes"
+    - "Genome Biology"
+    - "Genome Research"
+    - "GigaScience"
+    - "Global Change Biology"
+    - "Heliyon"
+    - "Horticulture Research"
+    - "Industrial Crops and Products"
+    - "International Journal of Molecular Sciences"
+    - "International Journal of Phytoremediation"
+    - "Journal of Advanced Research"
+    - "Journal of Agricultural and Food Chemistry"
+    - "Journal of Applied Genetics"
+    - "Journal of Biological Chemistry"
+    - "Journal of Cell Biology"
+    - "Journal of Cell Science"
+    - "Journal of Chemical Information and Modeling"
+    - "Journal of Experimental Botany"
+    - "Journal of Integrative Plant Biology"
+    - "Journal of Plant Physiology"
+    - "Journal of Proteome Research"
+    - "Journal of Visualized Experiments"
+    - "Metabolic Engineering"
+    - "Metabolomics"
+    - "Methods in Molecular Biology"
+    - "Microbiome"
+    - "Molecular & Cellular Proteomics"
+    - "Molecular Biology and Evolution"
+    - "Molecular Biology of the Cell"
+    - "Molecular Biotechnology"
+    - "Molecular Plant"
+    - "Molecular Plant Pathology"
+    - "Molecular Systems Biology"
+    - "Nanoscale"
+    - "Nature"
+    - "Nature Biotechnology"
+    - "Nature Cell Biology"
+    - "Nature Communications"
+    - "Nature Computational Science"
+    - "Nature Ecology & Evolution"
+    - "Nature Food"
+    - "Nature Genetics"
+    - "Nature Methods"
+    - "Nature Plants"
+    - "Nature Protocols"
+    - "Nature Reviews Genetics"
+    - "Nature Reviews Molecular Cell Biology"
+    - "Nature Sustainability"
+    - "New Forests"
+    - "New Phytologist"
+    - "Nucleic Acids Research"
+    - "Open Biology"
+    - "PLOS Biology"
+    - "PLOS Genetics"
+    - "PLOS ONE"
+    - "PeerJ"
+    - "Physiologia Plantarum"
+    - "Phytochemistry"
+    - "Phytopathology"
+    - "Plant Biology"
+    - "Plant Biotechnology"
+    - "Plant Biotechnology Journal"
+    - "Plant Biotechnology Reports"
+    - "Plant Cell Reports"
+    - "Plant Communications"
+    - "Plant Direct"
+    - "Plant Disease"
+    - "Plant Diversity"
+    - "Plant Foods for Human Nutrition"
+    - "Plant Growth Regulation"
+    - "Plant Methods"
+    - "Plant Molecular Biology"
+    - "Plant Phenomics"
+    - "Plant Physiology"
+    - "Plant Physiology and Biochemistry"
+    - "Plant Reproduction"
+    - "Plant Science"
+    - "Plant Signaling & Behavior"
+    - "Plant and Cell Physiology"
+    - "Plant, Cell & Environment"
+    - "Planta"
+    - "Planta Medica"
+    - "Postharvest Biology and Technology"
+    - "Proceedings of the National Academy of Sciences"
+    - "Proteomics"
+    - "RSC Advances"
+    - "Research Square"
+    - "ResearchGate"
+    - "Royal Society Open Science"
+    - "STAR Protocols"
+    - "Science"
+    - "Science Advances"
+    - "Science Signaling"
+    - "Scientia Horticulturae"
+    - "Scientific Data"
+    - "Scientific Reports"
+    - "Stress Biology"
+    - "Synthetic Biology"
+    - "The Crop Journal"
+    - "The ISME Journal"
+    - "The Plant Cell"
+    - "The Plant Journal"
+    - "Theoretical and Applied Genetics"
+    - "Transgenic Research"
+    - "Tree Physiology"
+    - "Trends in Biotechnology"
+    - "Trends in Plant Science"
+    - "Veterinary Research Communications"
+    - "Virology Journal"
+    - "Viruses"
+    - "arXiv"
+    - "bioRxiv"
+    - "eLife"
+    - "iScience"
+    - "mSystems"
+  keywords:
+    - "plant"
+    - "botany"
+    - "botanical"
+    - "crop"
+    - "agri"
+    - "hortic"
+    - "flora"
+    - "forest"
+    - "tree"
+    - "wood"
+    - "xylem"
+    - "phloem"
+    - "phytochem"
+    - "phyto"
+    - "weed"
+    - "seed"
+    - "fruit"
+    - "veget"
+    - "grain"
+    - "breed"
+    - "cultiv"
+    - "farm"
+    - "soil"
+    - "fertil"
+    - "pest"
+    - "herb"
+    - "nemat"
+    - "bio"
+    - "biolog"
+    - "molecul"
+    - "cellular"
+    - "biochem"
+    - "protein"
+    - "genom"
+    - "genet"
+    - "transcriptom"
+    - "proteom"
+    - "metabolom"
+    - "epigen"
+    - "bioinform"
+    - "computational biology"
+    - "rna"
+    - "dna"
+    - "gene express"
+    - "phenotyp"
+    - "single cell"
+    - "single-cell"
+    - "single nucleus"
+    - "spatial"
+    - "omics"
+    - "multi-omics"
+    - "atac"
+    - "rna-seq"
+    - "scrna"
+    - "microbiol"
+    - "microbiom"
+    - "mycolog"
+    - "virol"
+    - "bacteriol"
+    - "fung"
+    - "isme"
+    - "pathogen"
+    - "symbios"
+    - "biotechnol"
+    - "synth"
+    - "metabolic"
+    - "engin"
+    - "protocol"
+    - "method"
+    - "techniq"
+    - "technol"
+    - "imag"
+    - "sensor"
+    - "spectro"
+    - "chromatograph"
+    - "mass spec"
+    - "development"
+    - "growth"
+    - "reproduction"
+    - "differentiation"
+    - "morphogen"
+    - "organogen"
+    - "embryo"
+    - "photosynth"
+    - "chloroplast"
+    - "mitochond"
+    - "light"
+    - "circadian"
+    - "photoperiod"
+    - "photomorphogen"
+    - "immunity"
+    - "defense"
+    - "stress"
+    - "resist"
+    - "antioxid"
+    - "drought"
+    - "salt"
+    - "cold"
+    - "heat"
+    - "heavy metal"
+    - "environment"
+    - "ecology"
+    - "ecosystem"
+    - "climate"
+    - "atmospher"
+    - "carbon"
+    - "nitrogen"
+    - "water"
+    - "chem"
+    - "food"
+    - "nutri"
+    - "pharma"
+    - "toxic"
+    - "nano"
+    - "natural product"
+    - "metabolit"
+    - "scien"
+    - "nature"
+    - "research"
+    - "advanc"
+    - "frontier"
+    - "progress"
+    - "review"
+    - "report"
+    - "communication"
+    - "proceedings"
+    - "annals"
+    - "journal of"
+    - "international"
+    - "america"
+    - "europe"
+    - "china"
+    - "royal society"
+    - "plos"
+    - "peerj"
+    - "elife"
+    - "f1000"
+    - "biorxiv"
+    - "arxiv"
+    - "mdpi"
+    - "frontiers"
+    - "bmc"
+    - "springer"
+    - "wiley"
+    - "data"
+    - "comput"
+    - "informatic"
+    - "algorithm"
+    - "express"
+    - "acs"
+    - "mater"
+    - "appl"
+
+# ------------------------------------------------------------
+# LLM 结构化抽取与主题综述（可选；无 API 凭据时自动退回正则抽取）
+#   凭据：ant auth login（推荐）或环境变量 ANTHROPIC_API_KEY
+#   已开启服务端 fallbacks（被安全分类器拒答时自动换模型重试）
+# ------------------------------------------------------------
+llm:
+  enabled: auto            # auto | true | false
+  model: claude-opus-5-5
+  effort: medium           # low | medium | high
+  max_papers_per_run: 40   # 每次运行送 LLM 的论文数上限（控制成本）
+  max_input_chars: 60000
+  synthesis: auto          # 主题综述是否用 LLM：auto | true | false
+  synthesis_max_claims: 120
+
+# ------------------------------------------------------------
+# 知识层
+#   hypotheses: frozen  —— 冻结旧的"共现假说"层（不再生成，自检跳过）。
+#               由 reports/synthesis/<主题>.md 的"开放问题"（来自论文自述的推测与未解问题）替代。
+#               enabled —— 恢复旧行为。
+# ------------------------------------------------------------
+knowledge:
+  hypotheses: frozen
+
+# ------------------------------------------------------------
+# 全文获取（第五轮）。只走合法渠道；Sci-Hub 等来源不明的镜像不接。
+#   channels            通道顺序，拿到第一份合格全文即停止
+#   backlog_daily       每次运行从存量缺口里最多尝试的篇数（核心期刊、新论文优先；0 = 关闭存量补齐）
+#                       没有可用通道（未设邮箱且只剩 PMC 等）时会很快早停，不会再空耗
+#   abstract_curate_max 每次运行摘要级提炼的上限（无全文论文的降级处理；0 = 关闭）
+#   recheck_days        各类失败原因的复查间隔（天），覆盖默认值；例如 no_oa: 30
+# 机构访问与出版商令牌属于凭据，只从环境变量读（见 README「全文获取」）：
+#   KB_CONTACT_EMAIL、KB_EZPROXY_PREFIX、KB_FULLTEXT_PROXY、KB_FULLTEXT_COOKIES、
+#   KB_FULLTEXT_INBOX、KB_ELSEVIER_API_KEY、KB_WILEY_TDM_TOKEN、KB_TDM_HEADERS_FILE
+# ------------------------------------------------------------
+fulltext:
+  channels: [epmc, unpaywall, openalex, biorxiv, crossref, publisher, institution]
+  # publisher = 出版商文章页的 PDF（用本机的校园 IP / VPN 或 KB_FULLTEXT_COOKIES 访问；按域名 ≥5 秒/次、
+  #             每域名每日 ≤40 次、遵守 robots.txt、遇验证码只退避）。不在校园网/VPN 时多数会是付费墙，可从列表删掉
+  backlog_daily: 200
+  # 2026-12-14 真实运行：串行 200 篇跑满 90 分钟、0 收获。以下几项控制存量补齐的成本：
+  workers: 6               # 并发线程
+  max_minutes: 20          # 本次总时限（分钟）
+  early_stop_after: 60     # 处理这么多篇仍 0 收获就停止本次
+  breaker: 8               # 某通道连续这么多次网络/限流/403 错误 → 本次停用该通道
+  channel_budget: {}       # 各通道本次尝试上限，覆盖默认 {epmc: 400, unpaywall: 400, openalex: 400, biorxiv: 150, crossref: 150, publisher: 150, institution: 60}
+  abstract_curate_max: 800
+  species_refresh_max: 1000 # 已提炼但物种为占位的页面：补摘要后重识别物种，每次上限
+  recheck_days: {}
